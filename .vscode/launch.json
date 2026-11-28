@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run Polarsteps to Geo",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${command:python.interpreterPath}",
+            "module": "polarsteps_to_geo",
+            "args": [
+                "-i",
+                "${workspaceFolder}/examples/locations.json",
+                "-o",
+                "${workspaceFolder}/examples/locations.gpx"
+            ],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}
