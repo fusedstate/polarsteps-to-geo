@@ -1,6 +1,8 @@
 # Project-specific ignores
 examples/locations.gpx
 examples/*.backup
+/database/tracks.sqlite3
+/database/tracks.sqlite3-*
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
