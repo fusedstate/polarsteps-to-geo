@@ -32,3 +32,32 @@ polarsteps-to-geo -i /path/to/locations.json -o output.gpx
 ```
 
 The file contains personal location data. Keep the export and generated GPX file private and do not commit them to the repository.
+
+## Application structure
+
+- `models.py` contains the Qt- and SQLite-independent point, track, and segment types.
+- `polarsteps_json.py` validates and chronologically normalizes Polarsteps locations.
+- `exporters/gpx.py` writes GPX 1.1 tracks, names, and ordered segments.
+- `storage.py` owns SQLite schema versioning, track persistence, and point exclusion.
+- `services.py` implements import, rename, exclusion, shared segment building, and export.
+- `core.py` keeps the direct JSON-to-GPX `convert()` path used by the CLI.
+- `gui/` contains the optional PySide6 Qt Quick application. Its offline geographic
+  view plots track coordinates; it can import, rename, exclude a zero-based inclusive
+  point range, and export a selected track as GPX. Track data is stored in the user's
+  project directory at `database/tracks.sqlite3` (on Windows,
+  `database\tracks.sqlite3`).
+
+The CLI remains dependency-free. Install the GUI with `pip install ".[gui]"`, then
+launch it with `polarsteps-to-geo-gui` (or `python -m polarsteps_to_geo.gui`).
+
+## Build a Windows executable
+
+With Python installed, run the following in PowerShell from the project directory:
+
+```powershell
+.\build_windows.ps1
+```
+
+The script installs the optional GUI and PyInstaller dependencies and creates
+`dist\polarsteps-to-geo\polarsteps-to-geo.exe`. The Windows build must be run on
+Windows.

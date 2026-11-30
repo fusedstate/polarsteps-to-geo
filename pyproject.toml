@@ -11,8 +11,16 @@ requires-python = ">=3.12"
 license = {file = "LICENSE"}
 dependencies = []
 
+[project.optional-dependencies]
+gui = ["PySide6>=6.7"]
+exe = ["PyInstaller>=6.10"]
+
 [project.scripts]
 polarsteps-to-geo = "polarsteps_to_geo.cli:main"
+polarsteps-to-geo-gui = "polarsteps_to_geo.gui.app:main"
 
 [tool.setuptools.packages.find]
 include = ["polarsteps_to_geo*"]
+
+[tool.setuptools.package-data]
+"polarsteps_to_geo.gui" = ["*.qml"]
