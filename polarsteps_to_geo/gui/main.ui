@@ -183,6 +183,13 @@
         </widget>
        </item>
        <item>
+        <widget class="QPushButton" name="lineColorButton">
+         <property name="text">
+          <string>Track line color...</string>
+         </property>
+        </widget>
+       </item>
+       <item>
         <widget class="QWidget" name="plotPlaceholder">
          <property name="minimumSize">
           <size>

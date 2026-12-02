@@ -37,9 +37,10 @@ def _local_file_path(value: str) -> str:
 def main() -> int:
     try:
         from PySide6.QtCore import Qt
-        from PySide6.QtGui import QIntValidator, QPainter, QPainterPath, QPen
+        from PySide6.QtGui import QColor, QIntValidator, QPainter, QPainterPath, QPen
         from PySide6.QtWidgets import (
             QApplication,
+            QColorDialog,
             QFileDialog,
             QLabel,
             QListWidget,
@@ -61,10 +62,18 @@ def main() -> int:
         def __init__(self, parent=None):
             super().__init__(parent)
             self._segments = ()
+            self._track_color = QColor(Qt.GlobalColor.darkBlue)
             self.setMinimumSize(320, 240)
 
         def set_segments(self, segments):
             self._segments = segments
+            self.update()
+
+        def track_color(self):
+            return self._track_color
+
+        def set_track_color(self, color):
+            self._track_color = color
             self.update()
 
         def paintEvent(self, event):
@@ -98,9 +107,9 @@ def main() -> int:
                 y = plot.bottom() - (point.lat - min_lat) / lat_span * plot.height()
                 return round(x), round(y)
 
-            track_pen = QPen(Qt.GlobalColor.darkBlue, 2)
+            track_pen = QPen(self._track_color, 2)
             painter.setPen(track_pen)
-            painter.setBrush(Qt.GlobalColor.darkBlue)
+            painter.setBrush(Qt.BrushStyle.NoBrush)
             for segment in self._segments:
                 if not segment.points:
                     continue
@@ -108,9 +117,11 @@ def main() -> int:
                 path.moveTo(*position(segment.points[0]))
                 for point in segment.points[1:]:
                     path.lineTo(*position(point))
+                painter.setBrush(Qt.BrushStyle.NoBrush)
                 painter.drawPath(path)
                 if len(segment.points) == 1:
                     x, y = position(segment.points[0])
+                    painter.setBrush(self._track_color)
                     painter.drawEllipse(x - 3, y - 3, 6, 6)
 
     class Controller:
@@ -140,6 +151,9 @@ def main() -> int:
             )
             window.findChild(QPushButton, "exportButton").clicked.connect(
                 self._export_selected
+            )
+            window.findChild(QPushButton, "lineColorButton").clicked.connect(
+                self._choose_line_color
             )
             self.refresh_tracks()
             self._set_status(
@@ -188,6 +202,13 @@ def main() -> int:
             track = self._selected_track()
             self.name_field.setText(track.name or "" if track else "")
             self.plot.set_segments(build_segments(track) if track else ())
+
+        def _choose_line_color(self):
+            color = QColorDialog.getColor(
+                self.plot.track_color(), self.window, "Choose track line color"
+            )
+            if color.isValid():
+                self.plot.set_track_color(color)
 
         def _import_file(self):
             source, _ = QFileDialog.getOpenFileName(

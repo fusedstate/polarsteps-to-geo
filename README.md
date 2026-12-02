@@ -45,7 +45,8 @@ The file contains personal location data. Keep the export and generated GPX file
   `polarsteps_to_geo/gui/main.ui` with `pyside6-designer`. Its offline geographic
   view plots track coordinates; it can import, rename, delete, exclude a zero-based
   inclusive point range, and export a selected track as GPX. Deleting a track requires
-  confirmation. Track data is stored in the user's project directory at
+  confirmation. The plot draws unfilled lines, and the line color can be changed
+  from the GUI. Track data is stored in the user's project directory at
   `database/tracks.sqlite3` (on Windows,
   `database\tracks.sqlite3`).
 
