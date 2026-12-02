@@ -1,11 +1,14 @@
 import json
+from contextlib import closing
 from pathlib import Path
+import sqlite3
 import tempfile
 import unittest
 from xml.etree import ElementTree as ET
 
 from polarsteps_to_geo.services import (
     build_segments,
+    delete_track,
     exclude_point_range,
     export_track,
     import_track,
@@ -73,6 +76,23 @@ class ServiceTests(unittest.TestCase):
         track = import_track(self.storage, self.source, "Saved")
         reopened = Storage(self.root / "tracks.sqlite3")
         self.assertEqual(reopened.load_track(track.id), track)
+
+    def test_delete_track_removes_track_and_its_points(self):
+        track = import_track(self.storage, self.source, "To delete")
+
+        delete_track(self.storage, track.id)
+
+        self.assertIsNone(self.storage.load_track(track.id))
+        self.assertEqual(self.storage.list_tracks(), [])
+        with closing(sqlite3.connect(self.storage.path)) as connection:
+            point_count = connection.execute(
+                "SELECT COUNT(*) FROM points WHERE track_id = ?", (track.id,)
+            ).fetchone()[0]
+        self.assertEqual(point_count, 0)
+
+    def test_delete_missing_track_fails(self):
+        with self.assertRaisesRegex(ValueError, "does not exist"):
+            delete_track(self.storage, "missing")
 
 
 if __name__ == "__main__":

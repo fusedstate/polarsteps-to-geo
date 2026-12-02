@@ -126,6 +126,12 @@ class Storage:
             if cursor.rowcount == 0:
                 raise ValueError(f"Track '{track_id}' does not exist.")
 
+    def delete_track(self, track_id: str) -> None:
+        with self._connection() as connection:
+            cursor = connection.execute("DELETE FROM tracks WHERE id = ?", (track_id,))
+            if cursor.rowcount == 0:
+                raise ValueError(f"Track '{track_id}' does not exist.")
+
     def exclude_range(self, track_id: str, start: int, end: int) -> None:
         if start < 0 or end < start:
             raise ValueError("Point range must be non-negative and start <= end.")

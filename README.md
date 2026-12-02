@@ -43,9 +43,10 @@ The file contains personal location data. Keep the export and generated GPX file
 - `core.py` keeps the direct JSON-to-GPX `convert()` path used by the CLI.
 - `gui/` contains the optional PySide6 Qt Widgets application. Edit
   `polarsteps_to_geo/gui/main.ui` with `pyside6-designer`. Its offline geographic
-  view plots track coordinates; it can import, rename, exclude a zero-based inclusive
-  point range, and export a selected track as GPX. Track data is stored in the user's
-  project directory at `database/tracks.sqlite3` (on Windows,
+  view plots track coordinates; it can import, rename, delete, exclude a zero-based
+  inclusive point range, and export a selected track as GPX. Deleting a track requires
+  confirmation. Track data is stored in the user's project directory at
+  `database/tracks.sqlite3` (on Windows,
   `database\tracks.sqlite3`).
 
 The CLI remains dependency-free. Install the GUI with `pip install ".[gui]"`, then

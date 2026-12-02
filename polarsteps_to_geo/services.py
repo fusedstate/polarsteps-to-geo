@@ -42,6 +42,10 @@ def rename_track(storage: Storage, track_id: str, name: str | None) -> None:
     storage.rename_track(track_id, name)
 
 
+def delete_track(storage: Storage, track_id: str) -> None:
+    storage.delete_track(track_id)
+
+
 def exclude_point_range(
     storage: Storage, track_id: str, start: int, end: int
 ) -> Track:

@@ -109,6 +109,13 @@
         </widget>
        </item>
        <item>
+        <widget class="QPushButton" name="deleteButton">
+         <property name="text">
+          <string>Delete selected track...</string>
+         </property>
+        </widget>
+       </item>
+       <item>
         <widget class="QLabel" name="rangeLabel">
          <property name="text">
           <string>Exclude point range (inclusive, zero-based)</string>
