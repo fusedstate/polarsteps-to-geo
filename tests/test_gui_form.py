@@ -27,6 +27,7 @@ class GuiFormTests(unittest.TestCase):
                 "rangeEnd",
                 "excludeButton",
                 "exportButton",
+                "lineColorButton",
                 "plotPlaceholder",
                 "statusLabel",
             }.issubset(widget_names)
