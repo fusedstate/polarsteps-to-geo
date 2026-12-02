@@ -1,1 +1,1 @@
-"""Optional PySide6/Qt Quick user interface."""
+"""Optional PySide6/Qt Widgets user interface."""

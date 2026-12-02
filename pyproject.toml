@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "polarsteps-to-geo"
-version = "0.1.0"
+version = "0.2.0"
 description = "Dependency-free conversion of Polarsteps locations to geographic formats"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -23,4 +23,4 @@ polarsteps-to-geo-gui = "polarsteps_to_geo.gui.app:main"
 include = ["polarsteps_to_geo*"]
 
 [tool.setuptools.package-data]
-"polarsteps_to_geo.gui" = ["*.qml"]
+"polarsteps_to_geo.gui" = ["*.ui"]
