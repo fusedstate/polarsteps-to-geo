@@ -22,6 +22,7 @@ class GuiFormTests(unittest.TestCase):
                 "trackList",
                 "nameField",
                 "renameButton",
+                "deleteButton",
                 "rangeStart",
                 "rangeEnd",
                 "excludeButton",

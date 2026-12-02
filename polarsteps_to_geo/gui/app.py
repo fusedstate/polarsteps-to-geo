@@ -5,6 +5,7 @@ import sys
 
 from ..services import (
     build_segments,
+    delete_track,
     exclude_point_range,
     export_track,
     import_track,
@@ -44,6 +45,7 @@ def main() -> int:
             QListWidget,
             QLineEdit,
             QMainWindow,
+            QMessageBox,
             QPushButton,
             QWidget,
         )
@@ -130,6 +132,9 @@ def main() -> int:
             window.findChild(QPushButton, "renameButton").clicked.connect(
                 self._rename_selected
             )
+            window.findChild(QPushButton, "deleteButton").clicked.connect(
+                self._delete_selected
+            )
             window.findChild(QPushButton, "excludeButton").clicked.connect(
                 self._exclude_range
             )
@@ -213,6 +218,33 @@ def main() -> int:
                 self._set_status("Track renamed.")
             except (OSError, ValueError, sqlite3.Error) as exc:
                 self._set_status(f"Rename failed: {exc}")
+
+        def _delete_selected(self):
+            if self.selected_id is None:
+                self._set_status("Select a track first.")
+                return
+            track = self._selected_track()
+            if track is None:
+                self._set_status("The selected track no longer exists.")
+                self.selected_id = None
+                self.refresh_tracks()
+                return
+            answer = QMessageBox.question(
+                self.window,
+                "Delete track",
+                f"Delete '{track.name or 'Unnamed track'}'?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                return
+            try:
+                delete_track(self.storage, self.selected_id)
+                self.selected_id = None
+                self.refresh_tracks()
+                self._set_status("Track deleted.")
+            except (OSError, ValueError, sqlite3.Error) as exc:
+                self._set_status(f"Delete failed: {exc}")
 
         def _exclude_range(self):
             if self.selected_id is None:
