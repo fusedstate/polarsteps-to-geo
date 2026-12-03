@@ -183,11 +183,71 @@
         </widget>
        </item>
        <item>
-        <widget class="QPushButton" name="lineColorButton">
-         <property name="text">
-          <string>Track line color...</string>
-         </property>
-        </widget>
+        <layout class="QHBoxLayout" name="plotControlsLayout">
+         <item>
+          <widget class="QPushButton" name="lineColorButton">
+           <property name="text">
+            <string>Track line color...</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="fitTrackButton">
+           <property name="toolTip">
+            <string>Reset zoom and show the whole track.</string>
+           </property>
+           <property name="text">
+            <string>Zoom to fit</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="mapControlsLayout">
+         <item>
+          <widget class="QCheckBox" name="mapCheckBox">
+           <property name="toolTip">
+            <string>Load OpenStreetMap tiles from the internet; tile coordinates reveal the displayed area to the tile server.</string>
+           </property>
+           <property name="text">
+            <string>OpenStreetMap</string>
+           </property>
+           <property name="checked">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="mapControlsSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QLabel" name="mapAttribution">
+           <property name="text">
+            <string>&lt;a href=&quot;https://www.openstreetmap.org/copyright&quot;&gt;&#169; OpenStreetMap contributors&lt;/a&gt;</string>
+           </property>
+           <property name="textFormat">
+            <enum>Qt::RichText</enum>
+           </property>
+           <property name="openExternalLinks">
+            <bool>true</bool>
+           </property>
+           <property name="visible">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
        </item>
        <item>
         <widget class="QWidget" name="plotPlaceholder">
