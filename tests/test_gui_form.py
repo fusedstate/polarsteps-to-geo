@@ -26,6 +26,7 @@ class GuiFormTests(unittest.TestCase):
                 "rangeStart",
                 "rangeEnd",
                 "excludeButton",
+                "restorePointsButton",
                 "exportButton",
                 "lineColorButton",
                 "pointDisplayCheckBox",

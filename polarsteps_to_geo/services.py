@@ -56,6 +56,10 @@ def exclude_point_range(
     return track
 
 
+def restore_excluded_points(storage: Storage, track_id: str) -> int:
+    return storage.restore_excluded_points(track_id)
+
+
 def export_track(
     storage: Storage, track_id: str, destination: str | Path
 ) -> tuple[Path, int]:

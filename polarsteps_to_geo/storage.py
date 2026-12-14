@@ -156,3 +156,20 @@ class Storage:
                 """,
                 (track_id, start, end),
             )
+
+    def restore_excluded_points(self, track_id: str) -> int:
+        with self._connection() as connection:
+            cursor = connection.execute(
+                """
+                UPDATE points SET excluded = 0
+                WHERE track_id = ? AND excluded = 1
+                """,
+                (track_id,),
+            )
+            if cursor.rowcount == 0:
+                exists = connection.execute(
+                    "SELECT 1 FROM tracks WHERE id = ?", (track_id,)
+                ).fetchone()
+                if exists is None:
+                    raise ValueError(f"Track '{track_id}' does not exist.")
+            return cursor.rowcount

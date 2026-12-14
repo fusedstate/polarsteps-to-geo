@@ -10,6 +10,7 @@ from ..services import (
     export_track,
     import_track,
     rename_track,
+    restore_excluded_points,
 )
 from ..storage import Storage
 
@@ -462,6 +463,9 @@ def main() -> int:
             window.findChild(QPushButton, "excludeButton").clicked.connect(
                 self._exclude_range
             )
+            window.findChild(QPushButton, "restorePointsButton").clicked.connect(
+                self._restore_points
+            )
             window.findChild(QPushButton, "exportButton").clicked.connect(
                 self._export_selected
             )
@@ -609,6 +613,20 @@ def main() -> int:
                 self._set_status(f"Excluded points {start} through {end}.")
             except (OSError, ValueError, sqlite3.Error) as exc:
                 self._set_status(f"Exclude failed: {exc}")
+
+        def _restore_points(self):
+            if self.selected_id is None:
+                self._set_status("Select a track first.")
+                return
+            try:
+                restored = restore_excluded_points(self.storage, self.selected_id)
+                self.refresh_tracks()
+                if restored:
+                    self._set_status(f"Restored {restored} excluded points.")
+                else:
+                    self._set_status("There are no excluded points to restore.")
+            except (OSError, ValueError, sqlite3.Error) as exc:
+                self._set_status(f"Restore failed: {exc}")
 
         def _export_selected(self):
             if self.selected_id is None:

@@ -151,6 +151,13 @@
         </widget>
        </item>
        <item>
+        <widget class="QPushButton" name="restorePointsButton">
+         <property name="text">
+          <string>Restore excluded points</string>
+         </property>
+        </widget>
+       </item>
+       <item>
         <widget class="QPushButton" name="exportButton">
          <property name="text">
           <string>Export selected as GPX...</string>

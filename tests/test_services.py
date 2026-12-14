@@ -13,6 +13,7 @@ from polarsteps_to_geo.services import (
     export_track,
     import_track,
     rename_track,
+    restore_excluded_points,
 )
 from polarsteps_to_geo.storage import Storage
 
@@ -71,6 +72,30 @@ class ServiceTests(unittest.TestCase):
         if loaded is None:
             self.fail("Track unexpectedly disappeared.")
         self.assertFalse(any(point.excluded for point in loaded.points))
+
+    def test_restore_excluded_points_in_track(self):
+        track = import_track(self.storage, self.source)
+        exclude_point_range(self.storage, track.id, 1, 2)
+
+        restored = restore_excluded_points(self.storage, track.id)
+
+        self.assertEqual(restored, 2)
+        loaded = self.storage.load_track(track.id)
+        if loaded is None:
+            self.fail("Track unexpectedly disappeared.")
+        self.assertFalse(any(point.excluded for point in loaded.points))
+        self.assertEqual(
+            [
+                [point.lat for point in segment.points]
+                for segment in build_segments(loaded)
+            ],
+            [[52.0, 53.0, 54.0, 55.0]],
+        )
+        self.assertEqual(restore_excluded_points(self.storage, track.id), 0)
+
+    def test_restore_excluded_points_missing_track_fails(self):
+        with self.assertRaisesRegex(ValueError, "does not exist"):
+            restore_excluded_points(self.storage, "missing")
 
     def test_track_and_points_survive_storage_reopen(self):
         track = import_track(self.storage, self.source, "Saved")
