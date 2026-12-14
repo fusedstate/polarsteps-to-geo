@@ -28,6 +28,9 @@ class GuiFormTests(unittest.TestCase):
                 "excludeButton",
                 "exportButton",
                 "lineColorButton",
+                "pointDisplayCheckBox",
+                "pointColorButton",
+                "pointSizeSpinBox",
                 "fitTrackButton",
                 "mapCheckBox",
                 "mapAttribution",
@@ -39,13 +42,22 @@ class GuiFormTests(unittest.TestCase):
     @unittest.skipUnless(importlib.util.find_spec("PySide6"), "PySide6 is optional")
     def test_form_loads_with_qt_ui_loader(self):
         from PySide6.QtUiTools import QUiLoader
-        from PySide6.QtWidgets import QApplication, QCheckBox, QLabel
+        from PySide6.QtWidgets import (
+            QApplication,
+            QCheckBox,
+            QLabel,
+            QSpinBox,
+        )
 
         application = QApplication.instance() or QApplication([])
         window = QUiLoader().load(str(FORM_PATH))
         self.assertIsNotNone(window)
         self.assertEqual(window.windowTitle(), "Polarsteps to Geo")
         self.assertFalse(window.findChild(QCheckBox, "mapCheckBox").isChecked())
+        self.assertFalse(
+            window.findChild(QCheckBox, "pointDisplayCheckBox").isChecked()
+        )
+        self.assertEqual(window.findChild(QSpinBox, "pointSizeSpinBox").value(), 6)
         self.assertTrue(window.findChild(QLabel, "mapAttribution").openExternalLinks())
         window.close()
         del application

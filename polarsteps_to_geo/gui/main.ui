@@ -204,6 +204,50 @@
         </layout>
        </item>
        <item>
+        <layout class="QHBoxLayout" name="pointControlsLayout">
+         <item>
+          <widget class="QCheckBox" name="pointDisplayCheckBox">
+           <property name="text">
+            <string>Show data points</string>
+           </property>
+           <property name="checked">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="pointColorButton">
+           <property name="text">
+            <string>Data point color...</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="pointSizeLabel">
+           <property name="text">
+            <string>Dot size:</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="pointSizeSpinBox">
+           <property name="minimum">
+            <number>1</number>
+           </property>
+           <property name="maximum">
+            <number>30</number>
+           </property>
+           <property name="value">
+            <number>6</number>
+           </property>
+           <property name="suffix">
+            <string> px</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
         <layout class="QHBoxLayout" name="mapControlsLayout">
          <item>
           <widget class="QCheckBox" name="mapCheckBox">

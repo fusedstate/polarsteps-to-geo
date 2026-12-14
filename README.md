@@ -46,7 +46,8 @@ The file contains personal location data. Keep the export and generated GPX file
   view plots track coordinates; it can import, rename, delete, exclude a zero-based
   inclusive point range, and export a selected track as GPX. Deleting a track requires
   confirmation. The plot draws unfilled lines, and the line color can be changed
-  from the GUI. The optional OpenStreetMap background is off by default; enabling it
+  from the GUI. Data points can also be shown as dots with configurable color and
+  size. The optional OpenStreetMap background is off by default; enabling it
   loads map tiles from the internet and shares the displayed tile coordinates with
   the tile server. Without the map, longitude and latitude use equal axis scaling.
   The GUI opens at the available screen height; use the mouse wheel

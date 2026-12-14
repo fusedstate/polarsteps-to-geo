@@ -61,6 +61,7 @@ def main() -> int:
             QMainWindow,
             QMessageBox,
             QPushButton,
+            QSpinBox,
             QSizePolicy,
             QWidget,
         )
@@ -77,6 +78,9 @@ def main() -> int:
             super().__init__(parent)
             self._segments = ()
             self._track_color = QColor(Qt.GlobalColor.darkBlue)
+            self._points_color = QColor(Qt.GlobalColor.red)
+            self._points_visible = False
+            self._point_size = 6
             self._map_enabled = False
             self._tiles = {}
             self._pending_tiles = set()
@@ -109,6 +113,21 @@ def main() -> int:
 
         def set_track_color(self, color):
             self._track_color = color
+            self.update()
+
+        def point_color(self):
+            return self._points_color
+
+        def set_point_color(self, color):
+            self._points_color = color
+            self.update()
+
+        def set_points_visible(self, visible):
+            self._points_visible = visible
+            self.update()
+
+        def set_point_size(self, size):
+            self._point_size = size
             self.update()
 
         def paintEvent(self, event):
@@ -186,10 +205,17 @@ def main() -> int:
                         path.lineTo(*position(point))
                     painter.setBrush(Qt.BrushStyle.NoBrush)
                     painter.drawPath(path)
-                    if len(segment.points) == 1:
+                    if len(segment.points) == 1 and not self._points_visible:
                         x, y = position(segment.points[0])
                         painter.setBrush(self._track_color)
                         painter.drawEllipse(x - 3, y - 3, 6, 6)
+                if self._points_visible:
+                    painter.setPen(Qt.PenStyle.NoPen)
+                    painter.setBrush(self._points_color)
+                    radius = self._point_size / 2
+                    for point in points:
+                        x, y = position(point)
+                        painter.drawEllipse(QPointF(x, y), radius, radius)
             finally:
                 painter.restore()
 
@@ -413,10 +439,17 @@ def main() -> int:
             self.status_label = window.findChild(QLabel, "statusLabel")
             self.plot = window.findChild(TrackPlot, "trackPlot")
             self.map_checkbox = window.findChild(QCheckBox, "mapCheckBox")
+            self.points_checkbox = window.findChild(
+                QCheckBox, "pointDisplayCheckBox"
+            )
             self.map_attribution = window.findChild(QLabel, "mapAttribution")
 
             self.track_list.currentItemChanged.connect(self._select_track)
             self.map_checkbox.toggled.connect(self._toggle_map)
+            self.points_checkbox.toggled.connect(self.plot.set_points_visible)
+            window.findChild(QSpinBox, "pointSizeSpinBox").valueChanged.connect(
+                self.plot.set_point_size
+            )
             window.findChild(QPushButton, "importButton").clicked.connect(
                 self._import_file
             )
@@ -434,6 +467,9 @@ def main() -> int:
             )
             window.findChild(QPushButton, "lineColorButton").clicked.connect(
                 self._choose_line_color
+            )
+            window.findChild(QPushButton, "pointColorButton").clicked.connect(
+                self._choose_point_color
             )
             window.findChild(QPushButton, "fitTrackButton").clicked.connect(
                 self.plot.reset_view
@@ -492,6 +528,13 @@ def main() -> int:
             )
             if color.isValid():
                 self.plot.set_track_color(color)
+
+        def _choose_point_color(self):
+            color = QColorDialog.getColor(
+                self.plot.point_color(), self.window, "Choose data point color"
+            )
+            if color.isValid():
+                self.plot.set_point_color(color)
 
         def _toggle_map(self, enabled):
             self.plot.set_map_enabled(enabled)
