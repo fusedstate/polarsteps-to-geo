@@ -1,5 +1,6 @@
 # Project-specific ignores
 examples/locations.gpx
+examples/*.json
 examples/*.backup
 /database/tracks.sqlite3
 /database/tracks.sqlite3-*

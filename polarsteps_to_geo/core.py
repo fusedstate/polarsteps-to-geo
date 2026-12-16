@@ -1,18 +1,19 @@
 """Direct JSON-to-GPX conversion used by the command-line interface."""
 import os
+import inspect
 from pathlib import Path
 import tempfile
 from typing import Callable
 
 from .exporters.gpx import TextWriter, write_gpx
 from .models import Point, TrackSegment
-from .polarsteps_json import read_points
+from .polarsteps_json import read_points, track_name_from_source
 
-# Preserve the original two-argument registry for existing integrations.
-Exporter = Callable[[list[Point], TextWriter], None]
+# Exporters may accept an optional track name while existing two-argument integrations remain supported.
+Exporter = Callable[[list[Point], TextWriter, str | None], None]
 EXPORTERS: dict[str, Exporter] = {
-    "gpx": lambda points, stream: write_gpx(
-        None, [TrackSegment(tuple(points))], stream
+    "gpx": lambda points, stream, track_name=None: write_gpx(
+        track_name, [TrackSegment(tuple(points))], stream
     )
 }
 
@@ -32,6 +33,7 @@ def convert(
             f"Unsupported output format '{kind}'. Supported: {', '.join(EXPORTERS)}"
         )
     points = read_points(source)
+    track_name = track_name_from_source(source)
     temporary = None
     try:
         with tempfile.NamedTemporaryFile(
@@ -44,7 +46,13 @@ def convert(
             delete=False,
         ) as stream:
             temporary = Path(stream.name)
-            EXPORTERS[kind](points, stream)
+            exporter = EXPORTERS[kind]
+            try:
+                inspect.signature(exporter).bind(points, stream, track_name)
+            except (TypeError, ValueError):
+                exporter(points, stream)
+            else:
+                exporter(points, stream, track_name)
         os.replace(temporary, destination)
     finally:
         if temporary is not None:

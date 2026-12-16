@@ -71,3 +71,6 @@ With Python installed, run the following in PowerShell from the project director
 The script installs the optional GUI and PyInstaller dependencies and creates
 `dist\polarsteps-to-geo\polarsteps-to-geo.exe`. The Windows build must be run on
 Windows.
+
+The GUI's import dialog opens in the project `examples` folder in source builds
+and in the bundled `examples` folder in the Windows executable.

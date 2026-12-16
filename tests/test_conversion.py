@@ -39,6 +39,17 @@ class ConversionTests(unittest.TestCase):
         self.write({"locations": []})
         self.assertEqual(convert(self.source)[1], 0)
 
+    def test_gpx_track_name_uses_json_filename(self):
+        custom_source = self.source.with_name("Summer in Italy.json")
+        custom_source.write_text(
+            json.dumps({"locations": [{"lat": 52, "lon": 4, "time": 0}]}),
+            encoding="utf-8",
+        )
+        output, _ = convert(custom_source)
+        root = ET.parse(output).getroot()
+        ns = {"g": "http://www.topografix.com/GPX/1/1"}
+        self.assertEqual(root.findtext("g:trk/g:name", namespaces=ns), "Summer in Italy")
+
     def test_invalid_records_preserve_existing_output(self):
         output = self.source.with_suffix(".gpx")
         output.write_text("keep")

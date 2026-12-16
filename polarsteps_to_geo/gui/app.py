@@ -24,6 +24,18 @@ def _project_root() -> Path:
     return Path.cwd()
 
 
+def _example_folder() -> Path:
+    bundled = getattr(sys, "_MEIPASS", None)
+    if bundled:
+        candidate = Path(bundled) / "examples"
+        if candidate.is_dir():
+            return candidate
+    candidate = _project_root() / "examples"
+    if candidate.is_dir():
+        return candidate
+    return Path.cwd()
+
+
 def _local_file_path(value: str) -> str:
     from PySide6.QtCore import QUrl
 
@@ -548,7 +560,7 @@ def main() -> int:
             source, _ = QFileDialog.getOpenFileName(
                 self.window,
                 "Import Polarsteps locations JSON",
-                "",
+                str(_example_folder()),
                 "JSON files (*.json);;All files (*)",
             )
             if not source:

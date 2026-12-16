@@ -102,6 +102,16 @@ class ServiceTests(unittest.TestCase):
         reopened = Storage(self.root / "tracks.sqlite3")
         self.assertEqual(reopened.load_track(track.id), track)
 
+    def test_filename_is_track_name_except_locations_json(self):
+        custom_source = self.root / "Summer in Italy.json"
+        custom_source.write_text(self.source.read_text(encoding="utf-8"), encoding="utf-8")
+
+        default_track = import_track(self.storage, self.source)
+        named_track = import_track(self.storage, custom_source)
+
+        self.assertIsNone(default_track.name)
+        self.assertEqual(named_track.name, "Summer in Italy")
+
     def test_delete_track_removes_track_and_its_points(self):
         track = import_track(self.storage, self.source, "To delete")
 

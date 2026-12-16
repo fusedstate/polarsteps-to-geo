@@ -6,7 +6,7 @@ from uuid import uuid4
 
 from .exporters.gpx import write_gpx
 from .models import Track, TrackSegment
-from .polarsteps_json import read_points
+from .polarsteps_json import read_points, track_name_from_source
 from .storage import Storage
 
 
@@ -31,7 +31,7 @@ def import_track(
 ) -> Track:
     track = Track(
         id=str(uuid4()),
-        name=name,
+        name=name if name is not None else track_name_from_source(source),
         points=tuple(read_points(source)),
     )
     storage.save_track(track)

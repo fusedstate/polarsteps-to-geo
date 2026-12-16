@@ -7,6 +7,17 @@ from pathlib import Path
 from .models import Point
 
 
+def track_name_from_source(source: str | Path) -> str | None:
+    """Derive a track name from a JSON filename."""
+    filename = Path(source).name
+    if Path(filename).suffix.lower() != ".json":
+        return filename or None
+    stem = Path(filename).stem
+    if stem.lower() == "locations":
+        return None
+    return stem or None
+
+
 def read_points(path: str | Path) -> list[Point]:
     """Validate every record and return points in chronological order."""
     with Path(path).open(encoding="utf-8-sig") as source:
